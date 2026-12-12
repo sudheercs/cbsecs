@@ -73,6 +73,13 @@ button,input{font:inherit;color:inherit}
 .seg button{height:38px;padding:0 12px;border:0;background:var(--surface);cursor:pointer;font-size:14px}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.site-header{margin-bottom:24px}
+.exam-menu{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.exam-menu h2{margin:0;font-family:var(--DeckSans);font-size:15px;font-weight:600}
+.exam-menu a{display:block;padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);text-decoration:none;transition:background .15s,border-color .15s,transform .15s}
+.exam-menu a:hover{border-color:var(--accent);background:var(--stage);transform:translateY(-1px)}
+@media(max-width:480px){.exam-menu{flex-direction:column}.exam-menu h2,.exam-menu a{text-align:center}}
+@media(prefers-reduced-motion:reduce){.exam-menu a{transition:none}.exam-menu a:hover{transform:none}}
 .main{flex:1;min-height:0;position:relative;background:var(--stage);overflow:auto}
 .main.m-slides{display:flex;align-items:center;justify-content:center;overflow:hidden}
 .main.m-scroll{padding:18px max(16px,env(safe-area-inset-left,0px)) 40px;display:flex;flex-direction:column;align-items:center;gap:18px}
@@ -100,11 +107,15 @@ button,input{font:inherit;color:inherit}
 <body>
 
 <div class="home" id="home">
-  <h1>Class 11 &amp; 12 Computer Science</h1>
-   <h2><a href="cs_exam_prep/">Click here for 12th CS Exam Prep</a></h2>
-   <h2><a href="sol_cs_xi_2023-24.html">Click here for 11th CS Exam Prep</a></h2>
-  <p class="lede" id="lede"></p>
-  <div class="tools">
+   <header class="site-header">
+     <h1>Class 11 &amp; 12 Computer Science</h1>
+     <nav class="exam-menu" aria-label="Exam preparation">
+       <h2><a href="cs_exam_prep/">12th CS Exam Prep</a></h2>
+       <h2><a href="sol_cs_xi_2023-24.html">11th CS Exam Prep</a></h2>
+     </nav>
+   </header>
+   <p class="lede" id="lede"></p>
+   <div class="tools">
     <input id="q" type="search" placeholder="Search decks, e.g. join, tuple, router" aria-label="Search decks" autocomplete="off">
     <span class="count" id="count"></span>
   </div>
